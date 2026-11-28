@@ -12,6 +12,126 @@ if (navState === 'nav:logo') {
   root.classList.add('is-loading');
 }
 
+// 1. Фикс чёрного экрана при нажатии кнопки «Назад» на мышке или в браузере (bfcache)
+  window.addEventListener('pageshow', () => {
+    isBusy = false;
+    root.classList.remove('is-page-leaving', 'is-page-entering', 'is-loading');
+    root.classList.add('no-preloader');
+    if (preloader) {
+      preloader.classList.add('is-hidden');
+    }
+  });
+
+  // 2. Быстрая параллельная загрузка ленты на главной без скачков ширины
+  const marqueeTracks = [
+    document.getElementById('marquee-track-1'),
+    document.getElementById('marquee-track-2')
+  ].filter(Boolean);
+
+  if (marqueeTracks.length > 0) {
+    const heroSection = document.getElementById('hero-section');
+    const sourceMap = new Map();
+
+    marqueeTracks.forEach((track) => {
+      if (track.dataset.ready) return;
+      track.dataset.ready = 'true';
+
+      const originalImgs = Array.from(track.querySelectorAll('img'));
+      const canvases = originalImgs.map((img) => {
+        const src = img.getAttribute('src');
+        const canvas = document.createElement('canvas');
+        canvas.width = 220;
+        canvas.height = 275;
+        img.replaceWith(canvas);
+
+        if (src) {
+          if (!sourceMap.has(src)) sourceMap.set(src, []);
+          sourceMap.get(src).push(canvas);
+        }
+        return { canvas, src };
+      });
+
+      // Сразу дублируем карточки для бесшовной прокрутки (ширина ленты фиксируется мгновенно)
+      canvases.forEach(({ canvas, src }) => {
+        const clone = document.createElement('canvas');
+        clone.width = 220;
+        clone.height = 275;
+        track.appendChild(clone);
+        if (src && sourceMap.has(src)) {
+          sourceMap.get(src).push(clone);
+        }
+      });
+    });
+
+    // Загружаем каждый уникальный файл 1 раз в фоне и рисуем на все его копии
+    sourceMap.forEach((targets, src) => {
+      const loader = new Image();
+      loader.decoding = 'async';
+      loader.src = src;
+
+      loader.decode()
+        .then(() => {
+          const sw = loader.naturalWidth;
+          const sh = loader.naturalHeight;
+          const targetRatio = 220 / 275;
+          const srcRatio = sw / sh;
+          let sx = 0, sy = 0, sWidth = sw, sHeight = sh;
+
+          if (srcRatio > targetRatio) {
+            sWidth = sh * targetRatio;
+            sx = (sw - sWidth) / 2;
+          } else {
+            sHeight = sw / targetRatio;
+            sy = (sh - sHeight) / 2;
+          }
+
+          targets.forEach((canvas) => {
+            const ctx = canvas.getContext('2d');
+            if (ctx) {
+              ctx.drawImage(loader, sx, sy, sWidth, sHeight, 0, 0, 220, 275);
+              canvas.classList.add('is-ready');
+            }
+          });
+        })
+        .catch(() => {});
+    });
+
+    // Пауза анимации, когда главный баннер ушёл за пределы экрана
+    if (heroSection && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            marqueeTracks.forEach((t) => {
+              t.style.animationPlayState = entry.isIntersecting ? 'running' : 'paused';
+            });
+          });
+        },
+        { threshold: 0.05 }
+      );
+      observer.observe(heroSection);
+    }
+  }
+
+  // 3. Мгновенная догрузка карточек на странице «Работы» без ожидания скролла
+  const previewImgs = Array.from(document.querySelectorAll('.project-preview img'));
+  if (previewImgs.length > 0) {
+    previewImgs.forEach((img, idx) => {
+      // Первые 6 работ грузим с максимальным приоритетом, остальные подтягиваем следом
+      if (idx < 6) {
+        img.removeAttribute('loading');
+        img.fetchPriority = 'high';
+      } else {
+        img.removeAttribute('loading');
+      }
+
+      if (img.complete && img.naturalWidth > 0) {
+        img.classList.add('is-loaded');
+      } else {
+        img.addEventListener('load', () => img.classList.add('is-loaded'), { once: true });
+      }
+    });
+  }
+
 // Страховка на случай, если отдельный файл остался в .jpg или .png (или наоборот в .webp)
 window.addEventListener(
   'error',
