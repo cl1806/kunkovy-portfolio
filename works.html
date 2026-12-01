@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
-<head>
+<html lang="ru" class=""><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -16,15 +15,15 @@
   <link rel="icon" type="image/png" sizes="192x192" href="Логотипы/android-chrome-192x192.png?v=4">
   <link rel="icon" type="image/png" sizes="512x512" href="Логотипы/android-chrome-512x512.png?v=4">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&amp;family=Sofia+Sans+Condensed:wght@500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=8">
   <script src="script.js?v=8"></script>
 </head>
 <body>
 
   <div class="preloader" id="preloader" aria-hidden="true">
-    <div class="preloader-fill" id="preloader-fill"></div>
+    <div class="preloader-fill" id="preloader-fill" style="transform: scaleX(0);"></div>
     <div class="preloader-content">
       <img src="Логотипы/Лого 2.png" alt="Логотип кункови.ру" class="preloader-logo">
       <span class="preloader-percent" id="preloader-percent">0%</span>
@@ -56,7 +55,7 @@
 
     <section class="page-body reveal" style="--delay: 0.15s;">
       <!-- Скрытая панель владельца -->
-      <div class="owner-panel" id="owner-panel" hidden>
+      <div class="owner-panel" id="owner-panel" hidden="">
         <div class="owner-panel-head">
           <div>
             <span class="owner-badge">Режим владельца</span>
@@ -75,10 +74,10 @@
           <div class="owner-form-grid">
             <label class="owner-field">
               <span>Год</span>
-              <select id="owner-year" required>
+              <select id="owner-year" required="">
                 <option value="2028">2028</option>
                 <option value="2027">2027</option>
-                <option value="2026" selected>2026</option>
+                <option value="2026" selected="">2026</option>
                 <option value="2025">2025</option>
                 <option value="2024">2024</option>
               </select>
@@ -86,35 +85,35 @@
 
             <label class="owner-field">
               <span>Категория / тип</span>
-              <input type="text" id="owner-category" value="Плакат" placeholder="Например: Плакат или Айдентика" required>
+              <input type="text" id="owner-category" value="Плакат" placeholder="Например: Плакат или Айдентика" required="">
             </label>
 
             <label class="owner-field">
               <span id="owner-title-label">Название работы</span>
-              <input type="text" id="owner-title" placeholder="Например: Новый плакат" required>
+              <input type="text" id="owner-title" placeholder="Например: Новый плакат" required="">
             </label>
 
             <!-- Поле файла для одиночной работы -->
             <label class="owner-field" id="owner-single-file-field">
               <span>Файл в папке Работы/<span id="owner-folder-year">2026</span>/</span>
               <div class="owner-file-row">
-                <input type="text" id="owner-filename" placeholder="Имя файла.webp" required>
+                <input type="text" id="owner-filename" placeholder="Имя файла.webp" required="">
                 <label class="owner-file-pick">
                   Выбрать
-                  <input type="file" id="owner-file-input" accept="image/*" hidden>
+                  <input type="file" id="owner-file-input" accept="image/*" hidden="">
                 </label>
               </div>
             </label>
           </div>
 
           <!-- Блок выбора и настройки листов для серии работ -->
-          <div class="owner-series-box" id="owner-series-box" hidden>
+          <div class="owner-series-box" id="owner-series-box" hidden="">
             <div class="owner-series-toolbar">
               <span class="owner-series-caption">Листы серии в папке <strong>Работы/<span id="owner-series-folder-year">2026</span>/</strong> (первый лист станет обложкой):</span>
               <div class="owner-series-btns">
                 <label class="owner-file-pick">
                   Выбрать файлы серии
-                  <input type="file" id="owner-series-files-input" accept="image/*" multiple hidden>
+                  <input type="file" id="owner-series-files-input" accept="image/*" multiple="" hidden="">
                 </label>
                 <button class="owner-file-pick" id="owner-series-add-row" type="button">+ Добавить лист</button>
               </div>
@@ -125,7 +124,7 @@
 
           <label class="owner-field">
             <span id="owner-desc-label">Описание работы</span>
-            <textarea id="owner-desc" rows="2" placeholder="Краткое описание идеи, типографики и графики..." required></textarea>
+            <textarea id="owner-desc" rows="2" placeholder="Краткое описание идеи, типографики и графики..." required=""></textarea>
           </label>
 
           <div class="owner-actions">
@@ -134,7 +133,7 @@
             <button class="btn btn--outline" id="owner-copy-full-html" type="button">Скопировать весь works.html</button>
             <button class="btn btn--outline" id="owner-copy-code" type="button">Скопировать код карточки</button>
           </div>
-          <p class="owner-hint" id="owner-status">Картинки в формате <strong>.webp</strong> должны быть загружены в папку <strong>Работы/<span id="owner-hint-year">2026</span>/</strong> на GitHub. Новые работы автоматически встают в начало своего года, а порядок карточек можно менять стрелками <strong>← / →</strong> прямо на превью.</p>
+          <p class="owner-hint" id="owner-status">Работа <strong>«Декабрь»</strong> добавлена в раздел <strong>2026</strong>! Нажмите <strong>«Скачать обновлённый works.html»</strong> (или «Скопировать весь works.html») и обновите файл на GitHub.</p>
         </form>
       </div>
 
@@ -149,9 +148,18 @@
       </div>
 
       <div class="projects-grid" id="projects-grid">
-
         <!-- 2026 -->
-        <article class="project-card" data-year="2026" data-series="Работы/2026/МЕРЧ КОМАНДЫ ССКТ НА КР26 (ЛИЦО).webp::Мерч Студсовета СПбКТ на Кубок Ректора (лицо)|Работы/2026/МЕРЧ КОМАНДЫ ССКТ НА КР26 (СПИНА).webp::Мерч Студсовета СПбКТ на Кубок Ректора (спина)" tabindex="0" role="button" aria-label="Открыть серию работ Мерч команды СПбКТ на Кубок Ректора 2026 (2 листа)">
+        <article class="project-card" data-year="2026" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+          <div class="project-preview">
+            <img src="Работы/2026/ППР. Декабрь.jpg" alt="Декабрь" loading="lazy" decoding="async" data-ext-fallback-tried="1">
+            <span class="preview-zoom-hint">Во весь экран ↗</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">Плакат • 2026</div>
+            <h3>Декабрь</h3>
+            <p>Вдохновился песней ППР «Декабрь» в удачно совпавший месяц. Постарался передать абсолютно всё, что прочувствовал, слушая эту песню уже не первый год.</p>
+          </div>
+        </article><article class="project-card" data-year="2026" data-series="Работы/2026/МЕРЧ КОМАНДЫ ССКТ НА КР26 (ЛИЦО).webp::Мерч Студсовета СПбКТ на Кубок Ректора (лицо)|Работы/2026/МЕРЧ КОМАНДЫ ССКТ НА КР26 (СПИНА).webp::Мерч Студсовета СПбКТ на Кубок Ректора (спина)" tabindex="0" role="button" aria-label="Открыть серию работ Мерч команды СПбКТ на Кубок Ректора 2026 (2 листа)">
           <div class="project-preview">
             <span class="series-badge">Серия</span>
             <img src="Работы/2026/МЕРЧ КОМАНДЫ ССКТ НА КР26 (ЛИЦО).webp" alt="Мерч команды СПбКТ на Кубок Ректора 2026" loading="lazy" decoding="async">
@@ -191,6 +199,16 @@
 
         <article class="project-card" data-year="2026" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
           <div class="project-preview">
+            <img src="Работы/2026/Моя мечта.webp" alt="Плакат Моя мечта?" loading="lazy" decoding="async">
+            <span class="preview-zoom-hint">Во весь экран ↗</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">Плакат • 2026</div>
+            <h3>Моя мечта?</h3>
+            <p>Монохромный постер с грубой зернистой печатью, рваной акцидентной типографикой и контрастным высказыванием о детстве.</p>
+          </div>
+        </article><article class="project-card" data-year="2026" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+          <div class="project-preview">
             <img src="Работы/2026/Пустое Множество.webp" alt="Плакат Пустое Множество — Алексей Румянцев" loading="lazy" decoding="async">
             <span class="preview-zoom-hint">Во весь экран ↗</span>
           </div>
@@ -212,19 +230,6 @@
             <p>Графический плакат по мотивам трека группы «Пустое Множество»: контрастный силуэт с терновым венцом, фактура мятой бумаги и рукописная типографика.</p>
           </div>
         </article>
-
-        <article class="project-card" data-year="2026" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
-          <div class="project-preview">
-            <img src="Работы/2026/Моя мечта.webp" alt="Плакат Моя мечта?" loading="lazy" decoding="async">
-            <span class="preview-zoom-hint">Во весь экран ↗</span>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">Плакат • 2026</div>
-            <h3>Моя мечта?</h3>
-            <p>Монохромный постер с грубой зернистой печатью, рваной акцидентной типографикой и контрастным высказыванием о детстве.</p>
-          </div>
-        </article>
-
         <!-- 2025 -->
         <article class="project-card" data-year="2025" data-series="Работы/2025/МЕРЧ КУРАТОРОВ КТ25 (СПИНА ИСХОДНАЯ).webp::Мерч кураторов СПбКТ на 2025 (спина)|Работы/2025/МЕРЧ КУРАТОРОВ КТ25 (СПИНА ИНВЕРСИВНАЯ).webp::Мерч кураторов СПбКТ на 2025 (спина инверсивная)" tabindex="0" role="button" aria-label="Открыть серию работ Мерч кураторов СПбКТ 2025 (2 листа)">
           <div class="project-preview">
@@ -239,19 +244,6 @@
           </div>
         </article>
 
-        <article class="project-card" data-year="2025" data-series="Работы/2025/КГ 0. Обложка.webp::Обложка (0/12)|Работы/2025/КГ 1. Крыса.webp::Крыса (1/12)|Работы/2025/КГ 2. Бык.webp::Бык (2/12)|Работы/2025/КГ 3. Тигр.webp::Тигр (3/12)|Работы/2025/КГ 4. Кролик.webp::Кролик (4/12)|Работы/2025/КГ 5. Дракон.webp::Дракон (5/12)|Работы/2025/КГ 6. Змея.webp::Змея (6/12)|Работы/2025/КГ 7. Лошадь.webp::Лошадь (7/12)|Работы/2025/КГ 8. Коза.webp::Коза (8/12)|Работы/2025/КГ 9. Обезьяна.webp::Обезьяна (9/12)|Работы/2025/КГ 10. Петух.webp::Петух (10/12)|Работы/2025/КГ 11. Собака.webp::Собака (11/12)|Работы/2025/КГ 12. Свинья.webp::Свинья (12/12)" tabindex="0" role="button" aria-label="Открыть серию плакатов Китайский гороскоп (13 листов)">
-          <div class="project-preview">
-            <span class="series-badge">Серия</span>
-            <img src="Работы/2025/КГ 0. Обложка.webp" alt="Серия плакатов Китайский гороскоп 2025" loading="lazy" decoding="async">
-            <span class="preview-zoom-hint">Листать серию ↗</span>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">Серия плакатов • 2025</div>
-            <h3>Китайский гороскоп</h3>
-            <p>Полная серия из 13 плакатов по 12-летнему циклу восточного календаря</p>
-          </div>
-        </article>
-
         <article class="project-card" data-year="2025" data-series="Работы/2025/Творческое безумие 8. Лекция 1.webp::Kölner Dom (Лекция 1)::Мрачный готический постер с Кёльнским собором, красной фрактурной типографикой, декоративной рамкой и текстурой потёртой печати.|Работы/2025/Творческое безумие 8. Лекция 3.webp::Двор-колодец (Лекция 3)::Графический плакат о петербургском архитектурном феномене с радиальной звездчатой маской, текстурой бетона и синим акцентом.|Работы/2025/Творческое безумие 8. Лекция 4.webp::The Toys You Missed (Лекция 4)::Ностальгический коллажный постер об игрушках эпохи СССР с контрастной монохромной графикой, выносками и знаками качества.|Работы/2025/Творческое безумие 8. Лекция 5.webp::Манипулирование рынком (Лекция 5)::Иронично-правовой постер по статье 185.3 УК РФ с кислотным градиентом, биржевыми свечами и выразительной иллюстрацией.|Работы/2025/Творческое безумие 8. Лекция 6.webp::Японские игрушки (Лекция 6)::Журнальный разворот об эволюции японских игрушек от традиционных кукол кокэси до роботов с двуязычным заголовком и графикой на полях." tabindex="0" role="button" aria-label="Открыть серию работ Творческое безумие 8 (5 листов)">
           <div class="project-preview">
             <span class="series-badge">Серия</span>
@@ -263,22 +255,19 @@
             <h3>Творческое безумие 8</h3>
             <p>Серия плакатов и редакционный разворот, созданные в рамках интенсива «Творческое безумие 8»</p>
           </div>
-        </article>
-
-        <!-- 2024 -->
-        <article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+        </article><article class="project-card" data-year="2025" data-series="Работы/2025/КГ 0. Обложка.webp::Обложка (0/12)|Работы/2025/КГ 1. Крыса.webp::Крыса (1/12)|Работы/2025/КГ 2. Бык.webp::Бык (2/12)|Работы/2025/КГ 3. Тигр.webp::Тигр (3/12)|Работы/2025/КГ 4. Кролик.webp::Кролик (4/12)|Работы/2025/КГ 5. Дракон.webp::Дракон (5/12)|Работы/2025/КГ 6. Змея.webp::Змея (6/12)|Работы/2025/КГ 7. Лошадь.webp::Лошадь (7/12)|Работы/2025/КГ 8. Коза.webp::Коза (8/12)|Работы/2025/КГ 9. Обезьяна.webp::Обезьяна (9/12)|Работы/2025/КГ 10. Петух.webp::Петух (10/12)|Работы/2025/КГ 11. Собака.webp::Собака (11/12)|Работы/2025/КГ 12. Свинья.webp::Свинья (12/12)" tabindex="0" role="button" aria-label="Открыть серию плакатов Китайский гороскоп (13 листов)">
           <div class="project-preview">
-            <img src="Работы/2024/Плакат Берсерк.webp" alt="Плакат Берсерк — трибьют памяти Кэнтаро Миуры" loading="lazy" decoding="async">
-            <span class="preview-zoom-hint">Во весь экран ↗</span>
+            <span class="series-badge">Серия</span>
+            <img src="Работы/2025/КГ 0. Обложка.webp" alt="Серия плакатов Китайский гороскоп 2025" loading="lazy" decoding="async">
+            <span class="preview-zoom-hint">Листать серию ↗</span>
           </div>
           <div class="project-info">
-            <div class="project-meta">Плакат • 2024</div>
-            <h3>Берсерк</h3>
-            <p>Трибьют-плакат памяти Кэнтаро Миуры: контрастная гравюрная графика меча, акцентная типографика с японской катаканой и зернистая фактура.</p>
+            <div class="project-meta">Серия плакатов • 2025</div>
+            <h3>Китайский гороскоп</h3>
+            <p>Полная серия из 13 плакатов по 12-летнему циклу восточного календаря</p>
           </div>
         </article>
-
-        <!-- Серия «Мерч Студсовета СПбКТ» (лицо и спина) -->
+        <!-- 2024 -->
         <article class="project-card" data-year="2024" data-series="Работы/2024/Мерч Студсовета СПбКТ 2024 (лицо).webp::Мерч Студсовета СПбКТ (Лицо)::Лицевая сторона фирменной футболки с минималистичным геометрическим знаком на груди и кастомной биркой на вороте.|Работы/2024/Мерч Студсовета СПбКТ 2024 (спина).webp::Мерч Студсовета СПбКТ (Спина)::Графический принт на спину с вышками связи, слоганом «Приём? На связи!» и кодами специальностей колледжа." tabindex="0" role="button" aria-label="Открыть серию Мерч Студсовета СПбКТ">
           <div class="project-preview">
             <span class="series-badge">Серия</span>
@@ -290,23 +279,37 @@
             <h3>Мерч Студсовета СПбКТ</h3>
             <p>Дизайн фирменной футболки с минималистичным знаком на груди и графическим принтом на спине</p>
           </div>
-        </article>
-
-        <article class="project-card" data-year="2024" data-series="Работы/2024/Текстовое безумие 2024. 2 лекция.webp::The Bronze Horseman::Типографический плакат в рамках интенсива «Текстовое безумие»: контрастный силуэт Медного всадника и модульная вёрстка заголовка.|Работы/2024/Текстовое безумие 2024. Домашка 2.webp::Прямоугольник::Экспериментальный плакат с кастомным блочным леттерингом, геометрической схемой и выключкой текста по ширине.|Работы/2024/Текстовое безумие 2024. Домашнее задание 1.webp::Гротеск::Шрифтовая композиция об истории и смыслах термина «гротеск» с каскадной ритмикой заголовков и чистой вёрсткой.|Работы/2024/Текстовое безумие 2024. Шаверма.webp::Шаверма::Контрастный плакат с массивным сверхшироким заголовком и предметной подачей петербургской гастрономической классики." tabindex="0" role="button" aria-label="Открыть серию плакатов Текстовое безумие 2024 (4 листа)">
+        </article><article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
           <div class="project-preview">
-            <span class="series-badge">Серия</span>
-            <img src="Работы/2024/Текстовое безумие 2024. 2 лекция.webp" alt="Серия плакатов Текстовое безумие 2024 (4 листа)" loading="lazy" decoding="async">
-            <span class="preview-zoom-hint">Листать серию ↗</span>
+            <img src="Работы/2024/freedurov.webp" alt="Плакат freedurov" loading="lazy" decoding="async">
+            <span class="preview-zoom-hint">Во весь экран ↗</span>
           </div>
           <div class="project-info">
-            <div class="project-meta">Серия плакатов • 2024</div>
-            <h3>Текстовое безумие 2024</h3>
-            <p>Типографические плакаты и эксперименты со шрифтовой пластикой с интенсива «Текстовое безумие»</p>
+            <div class="project-meta">Плакат • 2024</div>
+            <h3>freedurov</h3>
+            <p>Актуальный постер в циановой монохромной гамме с растровой текстурой экрана, крупным заголовком и текстовым блоком в нижней части.</p>
           </div>
-        </article>
-
-        <!-- Серия «Метро» (объединённые 3 листа) -->
-        <article class="project-card" data-year="2024" data-series="Работы/2024/Текстовое безумие 2024. Технологический институт.webp::Технологический институт|Работы/2024/Проспект Ветеранов.webp::Проспект Ветеранов|Работы/2024/Пушкинская.webp::Пушкинская" tabindex="0" role="button" aria-label="Открыть серию плакатов Метро (3 листа)">
+        </article><article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+          <div class="project-preview">
+            <img src="Работы/2024/RHCP плакат.webp" alt="Плакат Anthony Kiedis — Red Hot Chili Peppers" loading="lazy" decoding="async">
+            <span class="preview-zoom-hint">Во весь экран ↗</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">Плакат • 2024</div>
+            <h3>Anthony Kiedis (RHCP)</h3>
+            <p>Концертный постер с вокалистом Red Hot Chili Peppers: кислотный дуотон, крупный растровый паттерн и плотная акцидентная типографика.</p>
+          </div>
+        </article><article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+          <div class="project-preview">
+            <img src="Работы/2024/Химера.webp" alt="Плакат Химера — памяти Эдуарда «Рэтда» Старкова" loading="lazy" decoding="async">
+            <span class="preview-zoom-hint">Во весь экран ↗</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">Плакат • 2024</div>
+            <h3>Chimera / Химера</h3>
+            <p>Трибьют-плакат памяти Эдуарда «Рэтда» Старкова: зернистая тёмно-зелёная графика, фактурная типографика и знак петербургской группы «Химера».</p>
+          </div>
+        </article><article class="project-card" data-year="2024" data-series="Работы/2024/Текстовое безумие 2024. Технологический институт.webp::Технологический институт|Работы/2024/Проспект Ветеранов.webp::Проспект Ветеранов|Работы/2024/Пушкинская.webp::Пушкинская" tabindex="0" role="button" aria-label="Открыть серию плакатов Метро (3 листа)">
           <div class="project-preview">
             <span class="series-badge">Серия</span>
             <img src="Работы/2024/Текстовое безумие 2024. Технологический институт.webp" alt="Серия плакатов Метро (3 листа)" loading="lazy" decoding="async">
@@ -317,48 +320,31 @@
             <h3>Серия «Метро»</h3>
             <p>Серия плакатов с акцидентной типографикой о станциях Петербургского метрополитена</p>
           </div>
-        </article>
-
-        <article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+        </article><article class="project-card" data-year="2024" data-series="Работы/2024/Текстовое безумие 2024. 2 лекция.webp::The Bronze Horseman::Типографический плакат в рамках интенсива «Текстовое безумие»: контрастный силуэт Медного всадника и модульная вёрстка заголовка.|Работы/2024/Текстовое безумие 2024. Домашка 2.webp::Прямоугольник::Экспериментальный плакат с кастомным блочным леттерингом, геометрической схемой и выключкой текста по ширине.|Работы/2024/Текстовое безумие 2024. Домашнее задание 1.webp::Гротеск::Шрифтовая композиция об истории и смыслах термина «гротеск» с каскадной ритмикой заголовков и чистой вёрсткой.|Работы/2024/Текстовое безумие 2024. Шаверма.webp::Шаверма::Контрастный плакат с массивным сверхшироким заголовком и предметной подачей петербургской гастрономической классики." tabindex="0" role="button" aria-label="Открыть серию плакатов Текстовое безумие 2024 (4 листа)">
           <div class="project-preview">
-            <img src="Работы/2024/freedurov.webp" alt="Плакат freedurov" loading="lazy" decoding="async">
+            <span class="series-badge">Серия</span>
+            <img src="Работы/2024/Текстовое безумие 2024. 2 лекция.webp" alt="Серия плакатов Текстовое безумие 2024 (4 листа)" loading="lazy" decoding="async">
+            <span class="preview-zoom-hint">Листать серию ↗</span>
+          </div>
+          <div class="project-info">
+            <div class="project-meta">Серия плакатов • 2024</div>
+            <h3>Текстовое безумие 2024</h3>
+            <p>Типографические плакаты и эксперименты со шрифтовой пластикой с интенсива «Текстовое безумие»</p>
+          </div>
+        </article><article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
+          <div class="project-preview">
+            <img src="Работы/2024/Плакат Берсерк.webp" alt="Плакат Берсерк — трибьют памяти Кэнтаро Миуры" loading="lazy" decoding="async">
             <span class="preview-zoom-hint">Во весь экран ↗</span>
           </div>
           <div class="project-info">
             <div class="project-meta">Плакат • 2024</div>
-            <h3>freedurov</h3>
-            <p>Актуальный постер в циановой монохромной гамме с растровой текстурой экрана, крупным заголовком и текстовым блоком в нижней части.</p>
+            <h3>Берсерк</h3>
+            <p>Трибьют-плакат памяти Кэнтаро Миуры: контрастная гравюрная графика меча, акцентная типографика с японской катаканой и зернистая фактура.</p>
           </div>
         </article>
-
-        <article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
-          <div class="project-preview">
-            <img src="Работы/2024/Химера.webp" alt="Плакат Химера — памяти Эдуарда «Рэтда» Старкова" loading="lazy" decoding="async">
-            <span class="preview-zoom-hint">Во весь экран ↗</span>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">Плакат • 2024</div>
-            <h3>Chimera / Химера</h3>
-            <p>Трибьют-плакат памяти Эдуарда «Рэтда» Старкова: зернистая тёмно-зелёная графика, фактурная типографика и знак петербургской группы «Химера».</p>
-          </div>
-        </article>
-
-        <article class="project-card" data-year="2024" tabindex="0" role="button" aria-label="Открыть работу в полном размере">
-          <div class="project-preview">
-            <img src="Работы/2024/RHCP плакат.webp" alt="Плакат Anthony Kiedis — Red Hot Chili Peppers" loading="lazy" decoding="async">
-            <span class="preview-zoom-hint">Во весь экран ↗</span>
-          </div>
-          <div class="project-info">
-            <div class="project-meta">Плакат • 2024</div>
-            <h3>Anthony Kiedis (RHCP)</h3>
-            <p>Концертный постер с вокалистом Red Hot Chili Peppers: кислотный дуотон, крупный растровый паттерн и плотная акцидентная типографика.</p>
-          </div>
-        </article>
-
       </div>
-
       <!-- Сообщение для года, в котором пока нет работ -->
-      <div class="projects-empty" id="projects-empty" hidden>
+      <div class="projects-empty" id="projects-empty" hidden="">
         Работы за <span id="projects-empty-year"></span> год скоро появятся.
       </div>
     </section>
@@ -380,7 +366,7 @@
       </div>
 
       <!-- Переключатель листов внутри серии (появляется только у постов-серий) -->
-      <div class="lightbox-series-bar" id="lightbox-series-bar" hidden>
+      <div class="lightbox-series-bar" id="lightbox-series-bar" hidden="">
         <button class="series-step-btn" id="series-prev-btn" type="button" aria-label="Предыдущий лист серии">‹</button>
         <span class="series-label" id="series-label">Лист 1 / 13</span>
         <button class="series-step-btn" id="series-next-btn" type="button" aria-label="Следующий лист серии">›</button>
@@ -401,6 +387,5 @@
       <a href="./" class="footer-back">← На главную</a>
     </div>
   </footer>
-
 </body>
 </html>
